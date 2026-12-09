@@ -1,0 +1,226 @@
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f4f4f5 0%, #e4e4e7 100%);
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 40px 40px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--amber);
+  box-shadow: var(--shadow-lg);
+  animation: fadeInUp 0.45s ease-out both;
+}
+
+.admin-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.admin-brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #111111;
+  flex-shrink: 0;
+}
+
+.admin-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+  font-family: "Roboto Slab", serif;
+  font-weight: 900;
+}
+
+.admin-brand-text span {
+  font-size: 18px;
+  color: #111111;
+}
+
+.admin-brand-text small {
+  font-size: 10px;
+  letter-spacing: 3.5px;
+  color: var(--amber);
+}
+
+.admin-login-card h1 {
+  font-family: "Outfit", sans-serif;
+  margin-bottom: 8px;
+  font-size: 28px;
+  color: var(--navy);
+}
+
+.admin-login-subtitle {
+  margin-bottom: 26px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #27272a;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.login-error {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.admin-login-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(17, 17, 17, 0.2);
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.admin-login-button:hover:not(:disabled) {
+  background: var(--amber);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.28);
+}
+
+.admin-login-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.admin-login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.admin-back-home {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.admin-back-home:hover {
+  color: var(--amber);
+  transform: translateX(-3px);
+}
+
+/* 30px to 359px (Ultra-Small Screens) */
+@media (min-width: 30px) and (max-width: 359px) {
+  .admin-login-page {
+    padding: 16px 8px;
+  }
+
+  .admin-login-card {
+    padding: 18px 12px;
+  }
+
+  .admin-brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .admin-brand-text span {
+    font-size: 14px;
+  }
+
+  .admin-login-card h1 {
+    font-size: 20px;
+  }
+
+  .form-group input {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .admin-login-button {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+/* 360px to 480px (Small Mobile) */
+@media (min-width: 360px) and (max-width: 480px) {
+  .admin-login-page {
+    padding: 24px 16px;
+  }
+
+  .admin-login-card {
+    padding: 28px 20px;
+  }
+
+  .admin-login-card h1 {
+    font-size: 24px;
+  }
+}
+
+/* 481px to 768px (Large Mobile & Portrait Tablet) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .admin-login-card {
+    padding: 34px 28px;
+  }
+}
+
+/* 769px to 1024px (Tablet & Small Laptop) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .admin-login-card {
+    max-width: 420px;
+  }
+}
+
+/* 1025px to 1439px (Desktop & Laptop) */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .admin-login-card {
+    max-width: 440px;
+  }
+}
+
+/* 1440px and above (Large Screens) */
+@media (min-width: 1440px) {
+  .admin-login-card {
+    max-width: 460px;
+  }
+}

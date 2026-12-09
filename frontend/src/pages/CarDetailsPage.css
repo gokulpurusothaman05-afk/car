@@ -1,0 +1,371 @@
+.car-details-page {
+  background: var(--bg-soft);
+  padding: 45px 24px 80px;
+  min-height: 600px;
+}
+
+.car-details-container {
+  max-width: 1200px;
+  margin: auto;
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 30px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.back-link:hover {
+  color: var(--amber);
+  transform: translateX(-3px);
+}
+
+.car-details-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.car-gallery,
+.car-information {
+  min-width: 0;
+}
+
+.main-car-image {
+  width: 100%;
+  height: 430px;
+  background: #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.main-car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.main-car-image:hover img {
+  transform: scale(1.03);
+}
+
+.car-thumbnails {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.thumbnail {
+  width: 95px;
+  height: 75px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: transparent;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.thumbnail:hover {
+  transform: translateY(-2px);
+}
+
+.thumbnail.active {
+  border-color: var(--amber);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.car-information {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.details-label {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.details-label.sold {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.car-information h1 {
+  font-family: "Outfit", sans-serif;
+  font-size: 32px;
+  color: var(--navy);
+  margin: 12px 0 5px;
+}
+
+.details-location {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.details-price {
+  color: var(--navy);
+  font-family: "Outfit", sans-serif;
+  font-size: 32px;
+  margin-top: 20px;
+}
+
+.details-divider {
+  height: 1px;
+  background: var(--border-soft);
+  margin: 25px 0;
+}
+
+.car-information h3 {
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.specifications-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.specifications-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+}
+
+.specifications-grid span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.specifications-grid strong {
+  color: var(--navy);
+  font-size: 15px;
+}
+
+.car-description {
+  color: #475569;
+  line-height: 1.8;
+}
+
+.details-contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.call-button,
+.whatsapp-button {
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
+}
+
+.call-button:hover,
+.whatsapp-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.call-button:active,
+.whatsapp-button:active {
+  transform: scale(0.98);
+}
+
+.call-button {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.whatsapp-button {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.car-not-found {
+  text-align: center;
+  padding: 100px 20px;
+  animation: fadeIn 0.35s ease;
+}
+
+.car-not-found h2 {
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.car-not-found p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.car-not-found a {
+  display: inline-block;
+  background: var(--navy);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+/* 30px to 359px (Ultra-Small Screens) */
+@media (min-width: 30px) and (max-width: 359px) {
+  .car-details-page {
+    padding: 20px 8px 36px;
+  }
+
+  .back-link {
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+
+  .car-details-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .main-car-image {
+    height: 190px;
+  }
+
+  .thumbnail {
+    width: 60px;
+    height: 48px;
+  }
+
+  .car-information {
+    padding: 14px 10px;
+  }
+
+  .car-information h1 {
+    font-size: 21px;
+  }
+
+  .details-price {
+    font-size: 22px;
+  }
+
+  .specifications-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .call-button,
+  .whatsapp-button {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+/* 360px to 480px (Small Mobile) */
+@media (min-width: 360px) and (max-width: 480px) {
+  .car-details-page {
+    padding: 28px 16px 50px;
+  }
+
+  .car-details-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .main-car-image {
+    height: 240px;
+  }
+
+  .thumbnail {
+    width: 72px;
+    height: 56px;
+  }
+
+  .car-information {
+    padding: 20px;
+  }
+
+  .car-information h1 {
+    font-size: 25px;
+  }
+
+  .details-price {
+    font-size: 24px;
+  }
+
+  .specifications-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .call-button,
+  .whatsapp-button {
+    width: 100%;
+  }
+}
+
+/* 481px to 768px (Large Mobile & Portrait Tablet) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .car-details-page {
+    padding: 36px 20px 60px;
+  }
+
+  .car-details-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .main-car-image {
+    height: 320px;
+  }
+}
+
+/* 769px to 1024px (Tablet & Small Laptop) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .car-details-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .main-car-image {
+    height: 350px;
+  }
+}
+
+/* 1025px to 1439px (Desktop & Laptop) */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .car-details-container {
+    max-width: 1200px;
+  }
+}
+
+/* 1440px and above (Large Screens) */
+@media (min-width: 1440px) {
+  .car-details-container {
+    max-width: 1320px;
+  }
+}
