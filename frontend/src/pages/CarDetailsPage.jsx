@@ -3,6 +3,9 @@ import { Link, useParams } from "react-router-dom";
 import { fetchCarById } from "../utils/api";
 import "./CarDetailsPage.css";
 
+const DEALERSHIP_PHONE = "9952510835";
+const WHATSAPP_NUMBER = "919952510835";
+
 function CarDetailsPage() {
   const { id } = useParams();
 
@@ -10,9 +13,7 @@ function CarDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedImage, setSelectedImage] = useState(0);
-
-  // Replace with the dealership's actual number later
-  const dealershipPhone = "";
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -21,6 +22,7 @@ function CarDetailsPage() {
       try {
         setLoading(true);
         setSelectedImage(0);
+        setIsFullscreen(false);
         const data = await fetchCarById(id);
         if (isMounted) {
           setCar(data);
@@ -44,6 +46,33 @@ function CarDetailsPage() {
       isMounted = false;
     };
   }, [id]);
+
+  // Handle Escape and arrow keys in fullscreen image viewer
+  useEffect(() => {
+    if (!isFullscreen || !car?.images?.length) {
+      return;
+    }
+
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsFullscreen(false);
+      } else if (e.key === "ArrowRight") {
+        setSelectedImage((prev) => (prev + 1) % car.images.length);
+      } else if (e.key === "ArrowLeft") {
+        setSelectedImage(
+          (prev) => (prev - 1 + car.images.length) % car.images.length
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isFullscreen, car]);
 
   if (loading) {
     return (
@@ -69,8 +98,18 @@ function CarDetailsPage() {
   const isSold = car.status === "sold";
 
   const whatsappMessage = encodeURIComponent(
-    `Hello, I'm interested in the ${car.brand} ${car.model} (${car.year}). Please share more details.`
+    `Hello Sri Suganya Cars, I'm interested in the ${car.brand} ${car.model} (${car.year}). Please share more details.`
   );
+
+  const showPrevImage = (e) => {
+    e.stopPropagation();
+    setSelectedImage((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const showNextImage = (e) => {
+    e.stopPropagation();
+    setSelectedImage((prev) => (prev + 1) % images.length);
+  };
 
   return (
     <section className="car-details-page">
@@ -82,12 +121,27 @@ function CarDetailsPage() {
         <div className="car-details-layout">
           {/* Car Images */}
           <div className="car-gallery">
-            <div className="main-car-image">
+            <div
+              className={`main-car-image ${activeImage ? "clickable" : ""}`}
+              onClick={() => activeImage && setIsFullscreen(true)}
+            >
               {activeImage ? (
-                <img
-                  src={activeImage}
-                  alt={`${car.brand} ${car.model}`}
-                />
+                <>
+                  <img
+                    src={activeImage}
+                    alt={`${car.brand} ${car.model}`}
+                  />
+                  <button
+                    type="button"
+                    className="fullscreen-trigger-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsFullscreen(true);
+                    }}
+                  >
+                    ⛶ Full Screen
+                  </button>
+                </>
               ) : (
                 <div className="car-card-placeholder">No Image Available</div>
               )}
@@ -139,7 +193,9 @@ function CarDetailsPage() {
 
               <div>
                 <span>Kilometres Driven</span>
-                <strong>{Number(car.kilometers || 0).toLocaleString("en-IN")} km</strong>
+                <strong>
+                  {Number(car.kilometers || 0).toLocaleString("en-IN")} km
+                </strong>
               </div>
 
               <div>
@@ -171,14 +227,12 @@ function CarDetailsPage() {
 
             {/* Contact Buttons */}
             <div className="details-contact-buttons">
-              {dealershipPhone && (
-                <a href={`tel:${dealershipPhone}`} className="call-button">
-                  Call Dealership
-                </a>
-              )}
+              <a href={`tel:${DEALERSHIP_PHONE}`} className="call-button">
+                Call {DEALERSHIP_PHONE}
+              </a>
 
               <a
-                href={`https://wa.me/?text=${whatsappMessage}`}
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="whatsapp-button"
@@ -189,6 +243,63 @@ function CarDetailsPage() {
           </div>
         </div>
       </div>
+
+      {/* Fullscreen Image Lightbox */}
+      {isFullscreen && activeImage && (
+        <div
+          className="fullscreen-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full screen car image"
+          onClick={() => setIsFullscreen(false)}
+        >
+          <button
+            type="button"
+            className="lightbox-close-btn"
+            aria-label="Close full screen image"
+            onClick={() => setIsFullscreen(false)}
+          >
+            ✕
+          </button>
+
+          {images.length > 1 && (
+            <button
+              type="button"
+              className="lightbox-nav-btn prev"
+              aria-label="Previous image"
+              onClick={showPrevImage}
+            >
+              ‹
+            </button>
+          )}
+
+          <div
+            className="lightbox-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={activeImage}
+              alt={`${car.brand} ${car.model} full screen view`}
+            />
+            {images.length > 1 && (
+              <span className="lightbox-counter">
+                {selectedImage + 1} / {images.length}
+              </span>
+            )}
+          </div>
+
+          {images.length > 1 && (
+            <button
+              type="button"
+              className="lightbox-nav-btn next"
+              aria-label="Next image"
+              onClick={showNextImage}
+            >
+              ›
+            </button>
+          )}
+        </div>
+      )}
     </section>
   );
 }

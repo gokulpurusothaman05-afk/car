@@ -36,12 +36,17 @@
 }
 
 .main-car-image {
+  position: relative;
   width: 100%;
   height: 430px;
   background: #e5e7eb;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow-md);
+}
+
+.main-car-image.clickable {
+  cursor: zoom-in;
 }
 
 .main-car-image img {
@@ -53,6 +58,25 @@
 
 .main-car-image:hover img {
   transform: scale(1.03);
+}
+
+.fullscreen-trigger-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(17, 17, 17, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.fullscreen-trigger-btn:hover {
+  background: var(--amber);
+  transform: translateY(-1px);
 }
 
 .car-thumbnails {
@@ -235,6 +259,104 @@
   border-radius: 8px;
 }
 
+/* Fullscreen Lightbox */
+.fullscreen-lightbox {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  background: rgba(10, 10, 10, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 92vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-content img {
+  max-width: 90vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.lightbox-counter {
+  color: #e4e4e7;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.lightbox-close-btn {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(17, 17, 17, 0.85);
+  color: #ffffff;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.lightbox-close-btn:hover {
+  background: var(--amber);
+}
+
+.lightbox-nav-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(17, 17, 17, 0.85);
+  color: #ffffff;
+  font-size: 28px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.lightbox-nav-btn:hover {
+  background: var(--amber);
+}
+
+.lightbox-nav-btn.prev {
+  left: 18px;
+}
+
+.lightbox-nav-btn.next {
+  right: 18px;
+}
+
 /* 30px to 359px (Ultra-Small Screens) */
 @media (min-width: 30px) and (max-width: 359px) {
   .car-details-page {
@@ -253,6 +375,13 @@
 
   .main-car-image {
     height: 190px;
+  }
+
+  .fullscreen-trigger-btn {
+    right: 8px;
+    bottom: 8px;
+    padding: 5px 8px;
+    font-size: 11px;
   }
 
   .thumbnail {
@@ -282,6 +411,28 @@
     width: 100%;
     padding: 10px 12px;
     font-size: 13px;
+  }
+
+  .lightbox-close-btn {
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .lightbox-nav-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+
+  .lightbox-nav-btn.prev {
+    left: 6px;
+  }
+
+  .lightbox-nav-btn.next {
+    right: 6px;
   }
 }
 
@@ -325,6 +476,20 @@
   .call-button,
   .whatsapp-button {
     width: 100%;
+  }
+
+  .lightbox-nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+  }
+
+  .lightbox-nav-btn.prev {
+    left: 10px;
+  }
+
+  .lightbox-nav-btn.next {
+    right: 10px;
   }
 }
 

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import bannerBg from "../assets/banner.png";
+import logo from "../assets/logo.png";
 import "./HomePage.css";
 
 import FeaturedCars from "../components/FeaturedCars";
@@ -9,8 +11,8 @@ function HomePage() {
       <section className="hero">
         <img
           className="hero-bg-image"
-          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7"
-          alt="Premium car available at Sri Suganya Cars"
+          src={bannerBg}
+          alt="Sri Suganya Cars showroom banner"
         />
         <div className="hero-overlay" aria-hidden="true"></div>
 
@@ -33,9 +35,9 @@ function HomePage() {
                 Browse Cars
               </Link>
 
-              <a href="#contact" className="hero-secondary-btn">
+              <Link to="/contact" className="hero-secondary-btn">
                 Contact Us
-              </a>
+              </Link>
             </div>
 
             <div className="hero-pillars">
@@ -105,6 +107,24 @@ function HomePage() {
                   <strong>Value</strong>
                   <span>Great Prices</span>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-logo-showcase">
+            <div className="hero-logo-entrance">
+              <div className="hero-logo-coin">
+                <img
+                  src={logo}
+                  alt="Sri Suganya Cars logo"
+                  className="hero-coin-face front"
+                />
+                <img
+                  src={logo}
+                  alt=""
+                  aria-hidden="true"
+                  className="hero-coin-face back"
+                />
               </div>
             </div>
           </div>

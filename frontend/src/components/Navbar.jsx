@@ -88,6 +88,9 @@ function Navbar() {
             <NavLink to="/cars" onClick={closeMenu}>
               Browse Cars
             </NavLink>
+            <NavLink to="/contact" onClick={closeMenu}>
+              Contact
+            </NavLink>
           </nav>
 
           <Link

@@ -1,0 +1,318 @@
+.contact-page {
+  background: var(--bg-soft);
+  padding: 65px 24px 80px;
+  min-height: 600px;
+}
+
+.contact-page-container {
+  max-width: 1200px;
+  margin: auto;
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.contact-page-heading {
+  margin-bottom: 35px;
+}
+
+.contact-page-heading span {
+  color: var(--amber);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.contact-page-heading h1 {
+  color: var(--navy);
+  font-family: "Outfit", sans-serif;
+  font-size: 38px;
+  margin: 8px 0;
+}
+
+.contact-page-heading p {
+  color: var(--text-muted);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.contact-info-card,
+.contact-map-card {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-info-card h2,
+.contact-map-card h2 {
+  font-family: "Outfit", sans-serif;
+  color: var(--navy);
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.contact-card-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.contact-numbers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-number-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.contact-number-item:hover {
+  border-color: #d4d4d8;
+  transform: translateY(-1px);
+}
+
+.contact-number-item.primary {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.contact-number-item span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.contact-number-item strong {
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.contact-number-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.contact-call-btn,
+.contact-whatsapp-btn,
+.directions-btn {
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.15s, opacity 0.2s, background-color 0.2s;
+}
+
+.contact-call-btn:hover,
+.contact-whatsapp-btn:hover,
+.directions-btn:hover {
+  transform: translateY(-1px);
+}
+
+.contact-call-btn {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.contact-call-btn:hover {
+  background: var(--amber);
+}
+
+.contact-whatsapp-btn {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.contact-divider {
+  height: 1px;
+  background: var(--border-soft);
+  margin: 22px 0;
+}
+
+.contact-address {
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.contact-hours {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.directions-btn {
+  align-self: flex-start;
+  background: var(--amber);
+  color: #ffffff;
+  padding: 11px 18px;
+}
+
+.directions-btn:hover {
+  background: #b91c1c;
+}
+
+.contact-map-wrapper {
+  flex: 1;
+  min-height: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+
+.contact-map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+  display: block;
+}
+
+/* 30px to 359px (Ultra-Small Screens) */
+@media (min-width: 30px) and (max-width: 359px) {
+  .contact-page {
+    padding: 24px 8px 36px;
+  }
+
+  .contact-page-heading h1 {
+    font-size: 22px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .contact-info-card,
+  .contact-map-card {
+    padding: 14px 10px;
+  }
+
+  .contact-number-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+  }
+
+  .contact-number-actions {
+    width: 100%;
+  }
+
+  .contact-call-btn,
+  .contact-whatsapp-btn,
+  .directions-btn {
+    flex: 1;
+    width: 100%;
+  }
+
+  .contact-map-wrapper,
+  .contact-map-wrapper iframe {
+    min-height: 240px;
+  }
+}
+
+/* 360px to 480px (Small Mobile) */
+@media (min-width: 360px) and (max-width: 480px) {
+  .contact-page {
+    padding: 36px 16px 50px;
+  }
+
+  .contact-page-heading h1 {
+    font-size: 28px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-info-card,
+  .contact-map-card {
+    padding: 20px 16px;
+  }
+
+  .contact-number-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-number-actions {
+    width: 100%;
+  }
+
+  .contact-call-btn,
+  .contact-whatsapp-btn {
+    flex: 1;
+  }
+
+  .directions-btn {
+    width: 100%;
+  }
+
+  .contact-map-wrapper,
+  .contact-map-wrapper iframe {
+    min-height: 300px;
+  }
+}
+
+/* 481px to 768px (Large Mobile & Portrait Tablet) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .contact-page {
+    padding: 48px 20px 60px;
+  }
+
+  .contact-page-heading h1 {
+    font-size: 32px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contact-map-wrapper,
+  .contact-map-wrapper iframe {
+    min-height: 340px;
+  }
+}
+
+/* 769px to 1024px (Tablet & Small Laptop) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .contact-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+}
+
+/* 1025px to 1439px (Desktop & Laptop) */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .contact-page-container {
+    max-width: 1200px;
+  }
+}
+
+/* 1440px and above (Large Screens) */
+@media (min-width: 1440px) {
+  .contact-page-container {
+    max-width: 1320px;
+  }
+}
