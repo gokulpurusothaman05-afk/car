@@ -17,9 +17,16 @@ const CONTACT_NUMBERS = [
     isPrimary: true,
   },
   {
+    label: "Jobi Josesph",
+    number: "+91 99525 10835",
+    tel: "9952510835",
+    
+  },
+  {
     label: "Shiju",
     number: "+91 96775 94602",
     tel: "9677594602",
+    isPrimary: true,
   },
   {
     label: "Rajesh",
