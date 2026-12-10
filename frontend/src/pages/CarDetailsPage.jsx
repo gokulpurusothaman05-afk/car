@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { fetchCarById } from "../utils/api";
@@ -5,6 +6,18 @@ import "./CarDetailsPage.css";
 
 const DEALERSHIP_PHONE = "9952510835";
 const WHATSAPP_NUMBER = "919952510835";
+
+// Cloudinary image optimization
+const optimizeImage = (url, width) => {
+  if (!url) return "";
+
+  if (!url.includes("/upload/")) return url;
+
+  return url.replace(
+    "/upload/",
+    `/upload/f_auto,q_auto,w_${width},c_limit/`
+  );
+};
 
 function CarDetailsPage() {
   const { id } = useParams();
@@ -23,7 +36,9 @@ function CarDetailsPage() {
         setLoading(true);
         setSelectedImage(0);
         setIsFullscreen(false);
+
         const data = await fetchCarById(id);
+
         if (isMounted) {
           setCar(data);
           setError("");
@@ -47,11 +62,9 @@ function CarDetailsPage() {
     };
   }, [id]);
 
-  // Handle Escape and arrow keys in fullscreen image viewer
+  // Handle Escape and arrow keys
   useEffect(() => {
-    if (!isFullscreen || !car?.images?.length) {
-      return;
-    }
+    if (!isFullscreen || !car?.images?.length) return;
 
     document.body.style.overflow = "hidden";
 
@@ -68,6 +81,7 @@ function CarDetailsPage() {
     };
 
     window.addEventListener("keydown", handleKeyDown);
+
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
@@ -94,7 +108,11 @@ function CarDetailsPage() {
   }
 
   const images = car.images || [];
+
+  // Main image: higher resolution
   const activeImage = images[selectedImage] || images[0] || "";
+  const mainOptimizedImage = optimizeImage(activeImage, 1200);
+
   const isSold = car.status === "sold";
 
   const whatsappMessage = encodeURIComponent(
@@ -119,7 +137,6 @@ function CarDetailsPage() {
         </Link>
 
         <div className="car-details-layout">
-          {/* Car Images */}
           <div className="car-gallery">
             <div
               className={`main-car-image ${activeImage ? "clickable" : ""}`}
@@ -128,9 +145,12 @@ function CarDetailsPage() {
               {activeImage ? (
                 <>
                   <img
-                    src={activeImage}
+                    src={mainOptimizedImage}
                     alt={`${car.brand} ${car.model}`}
+                    fetchPriority="high"
+                    decoding="async"
                   />
+
                   <button
                     type="button"
                     className="fullscreen-trigger-btn"
@@ -143,7 +163,9 @@ function CarDetailsPage() {
                   </button>
                 </>
               ) : (
-                <div className="car-card-placeholder">No Image Available</div>
+                <div className="car-card-placeholder">
+                  No Image Available
+                </div>
               )}
             </div>
 
@@ -154,18 +176,24 @@ function CarDetailsPage() {
                     key={index}
                     type="button"
                     className={
-                      selectedImage === index ? "thumbnail active" : "thumbnail"
+                      selectedImage === index
+                        ? "thumbnail active"
+                        : "thumbnail"
                     }
                     onClick={() => setSelectedImage(index)}
                   >
-                    <img src={image} alt={`Car view ${index + 1}`} />
+                    <img
+                      src={optimizeImage(image, 180)}
+                      alt={`Car view ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Car Information */}
           <div className="car-information">
             <span className={`details-label ${isSold ? "sold" : ""}`}>
               {isSold ? "SOLD OUT" : "AVAILABLE CAR"}
@@ -225,7 +253,6 @@ function CarDetailsPage() {
 
             <p className="car-description">{car.description}</p>
 
-            {/* Contact Buttons */}
             <div className="details-contact-buttons">
               <a href={`tel:${DEALERSHIP_PHONE}`} className="call-button">
                 Call {DEALERSHIP_PHONE}
@@ -244,7 +271,6 @@ function CarDetailsPage() {
         </div>
       </div>
 
-      {/* Fullscreen Image Lightbox */}
       {isFullscreen && activeImage && (
         <div
           className="fullscreen-lightbox"
@@ -278,9 +304,11 @@ function CarDetailsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={activeImage}
+              src={mainOptimizedImage}
               alt={`${car.brand} ${car.model} full screen view`}
+              decoding="async"
             />
+
             {images.length > 1 && (
               <span className="lightbox-counter">
                 {selectedImage + 1} / {images.length}
